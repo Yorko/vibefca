@@ -2,13 +2,9 @@
 
 ## Intro
 
-**How much faster can we build an exact concept lattice if we choose the algorithm to fit the data?** VibeFCA is an experiment in Formal Concept Analysis (FCA), with a Python interface to a C++20 implementation.
+`VibeFCA` algorithm is a novel concept enumerating and lattice building algorithm, On 461 contexts, we compare VibeFCA against three enumeration baselines (NextClosure, Fast Close-by-One, and In-Close) and six complete lattice pipelines formed by pairing each enumerator with Lindig and Bordat cover construction, measuring each context against the fastest baseline for that input. The median per-input speedup over the fastest baseline is **1.829×** for enumeration and **2.064×** for full construction. On the densest random series these gains diverge: **8.066×** and **2.444×**, respectively.
 
-A binary table records which objects have which attributes. A *formal concept* pairs a set of objects with all the attributes they share. A *concept lattice* also records which concepts are immediate neighbors. Finding the concepts is only part of the cost.
-
-The [VibeFCA algorithm](docs/algorithm.md) handles small groups of objects directly, packs compatible choices of missing attributes together on dense inputs, and uses one-attribute deletions to reduce the work of finding neighbors. On 461 contexts, we compare VibeFCA against three enumeration baselines (NextClosure, Fast Close-by-One, and In-Close) and six complete lattice pipelines formed by pairing each enumerator with Lindig and Bordat cover construction, measuring each context against the fastest baseline for that input. The median per-input speedup over the fastest baseline is **1.829×** for enumeration and **2.064×** for full construction. On the densest random series these gains diverge: **8.066×** and **2.444×**, respectively.
-
-See the [technical paper](latex_paper/VibeFCA.pdf) for methods and experiments (published paper: *TBD — placeholder*). The [Lean proofs](lean/README.md) cover the mathematical algorithm, not the compiled binaries.
+See the [technical paper]() (placeholder) for methods and experiments. The [Lean proofs](lean/README.md) cover the mathematical algorithm, not the compiled binaries.
 
 ## Get started
 
