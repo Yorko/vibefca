@@ -8,11 +8,15 @@ See the [technical paper](https://arxiv.org/submit/8605685/view) (placeholder) f
 
 ## Get started
 
-From the repository root, use [uv](https://docs.astral.sh/uv/) with CPython 3.10+ and a recent Clang or GCC supporting C++20 and 128-bit integers. No separate C++ build or Lean installation is needed for Python.
+Install from PyPI (requires CPython 3.10+; installing from source also needs a recent Clang or GCC supporting C++20 and 128-bit integers):
 
 ```sh
-uv sync --frozen
-uv run --no-sync python - <<'PY'
+pip install VibeFCA
+```
+
+Quick example:
+
+```python
 import vibefca
 
 # Three objects, three attributes. Each object lacks a different attribute.
@@ -21,9 +25,16 @@ print(len(g), len(g.edges))                  # 8 concepts, 12 covers
 node = g.intents.index((0,))
 print(g.extent(node))                        # (0, 1): objects with attribute 0
 
+# Load a .cxt file (from the repository)
 marple = vibefca.lattice_from_cxt('benchmarks/data/missmarple.cxt')
 print(len(marple), len(marple.edges))         # 13 concepts, 21 covers
-PY
+```
+
+Or run from a local clone using [uv](https://docs.astral.sh/uv/) (no separate C++ build or Lean installation is needed):
+
+```sh
+uv sync --frozen
+uv run --no-sync python -c "import vibefca; g = vibefca.lattice(['110', '101', '011']); print(len(g), len(g.edges))"
 ```
 
 - `lattice(rows)` accepts equal-width binary strings or rows of booleans or 0/1 integers. For zero rows, use `lattice([], n_attributes=3)` to specify the width.
