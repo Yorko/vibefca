@@ -1,2 +1,3 @@
+include LICENSE
 include cpp/*.hpp cpp/native.cpp
 include tests/test_vibefca.py

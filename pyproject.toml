@@ -1,12 +1,17 @@
 [build-system]
-requires = ["setuptools>=75"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "VibeFCA"
 version = "0.1.0"
-description = "Experimental algorithms for enumerating formal concepts and constructing their Hasse diagrams"
+description = "Fastest algorithms for enumerating formal concepts and constructing their Hasse diagrams"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    {name = "Yury Kashnitsky", email = "kashnitsky@google.com"},
+]
 requires-python = ">=3.10"
 keywords = ["formal concept analysis", "concept lattices", "closed itemsets", "FCA"]
 classifiers = [
@@ -17,6 +22,11 @@ classifiers = [
     "Programming Language :: C++",
     "Topic :: Scientific/Engineering :: Mathematics",
 ]
+
+[project.urls]
+Homepage = "https://github.com/Yorko/vibefca"
+Repository = "https://github.com/Yorko/vibefca"
+Issues = "https://github.com/Yorko/vibefca/issues"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
