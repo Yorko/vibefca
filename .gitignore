@@ -1,0 +1,27 @@
+# Local work and the user-supplied literature copy
+/tasks/
+/docs/closurevdualisation.pdf
+.DS_Store
+
+# Python and native builds
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.so
+*.dylib
+*.o
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Lean caches and local benchmark runs
+.lake/
+/benchmarks/local/
+
+# Local LaTeX paper and archive
+/latex_paper/
+/latex_paper.zip
+
+docs/

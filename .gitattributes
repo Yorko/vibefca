@@ -1,0 +1,6 @@
+* text=auto eol=lf
+# Preserve the byte-level digests of frozen measurements and CXT fixtures.
+benchmarks/data/*.cxt -text
+benchmarks/data/manifest.csv -text
+benchmarks/results/**/*.csv -text
+*.pdf binary

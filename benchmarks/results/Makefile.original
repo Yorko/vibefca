@@ -1,0 +1,16 @@
+CXXFLAGS = -std=c++20 -O3 -march=native -Wall -Wextra -I.
+
+.PHONY: test sanitize benchmark
+build:
+	mkdir -p build
+build/check: bench/test.cpp reference.hpp frontier.hpp kernels.hpp project.hpp holes.hpp | build
+	$(CXX) $(CXXFLAGS) $< -o $@
+test: build/check
+	./build/check
+sanitize: | build
+	$(CXX) $(CXXFLAGS) -O1 -g -fsanitize=address,undefined bench/test.cpp -o build/sanitize
+	./build/sanitize
+build/fca: bench/measure.cpp reference.hpp frontier.hpp kernels.hpp project.hpp holes.hpp | build
+	$(CXX) $(CXXFLAGS) $< -o $@
+benchmark: build/fca
+	uv run --no-project python bench/run.py
